@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Portfolio</title>
+  <meta name="description" content="Personal E-Portfolio">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header id="site-header">
+    <div class="nav-row">
+      <nav id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li data-enter style="--i:0"><a href="#home" data-route-link="home" aria-current="page" data-hover>Home</a></li>
+          <li data-enter style="--i:1"><a href="#page-2" data-route-link="page-2" data-hover>Learning</a></li>
+          <li data-enter style="--i:2"><a href="#page-3" data-route-link="page-3" data-hover>Reflection</a></li>
+          <li data-enter style="--i:3"><a href="#contact" data-route-link="contact" data-hover>Contact</a></li>
+        </ul>
+      </nav>
+      <ul id="social-links" aria-label="Social links">
+        <li data-enter style="--i:4"><a href="mailto:yuenw258@gmail.com" data-hover>Gmail</a></li>
+        <li data-enter style="--i:5"><a href="https://github.com/wongyuen-lab" target="_blank" rel="noopener" data-hover>GitHub</a></li>
+        <li data-enter style="--i:6"><a href="https://www.linkedin.com/in/wong-yu-en-818278447/" target="_blank" rel="noopener" data-hover>LinkedIn</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="view" id="view-home">
+    <!-- ================= HOME ================= -->
+    <section id="home" class="hero">
+
+      <div class="meta-bar" data-enter style="--i:1">
+        <span>YOUR CITY / 00.0000° N</span>
+        <span>PORTFOLIO REF: 00-00-XX</span>
+        <span>E-PORTFOLIO 2026</span>
+      </div>
+
+      <div class="hero-grid">
+
+        <!-- left: welcome -->
+        <div class="hero-left">
+          <p class="eyebrow" data-enter style="--i:2">PERSONAL E-PORTFOLIO / WONG YU EN</p>
+
+          <span class="phone-glyph" aria-hidden="true">
+            <svg viewBox="0 0 20 64" fill="none" stroke="currentColor" stroke-width="1">
+              <path d="M0 1H20M10 1V63M4 21l6 7 6-7M4 41l6-7 6 7M3 49H17"/>
+            </svg>
+          </span>
+
+          <h1>
+            <span class="h1-a" data-enter style="--i:3">Hello! Welcome to</span>
+            <span class="h1-b" data-enter style="--i:4">my E-Portfolio.</span>
+          </h1>
+
+          <div class="intro-box" data-enter style="--i:5">
+            <p>I'm Wong Yu En, currently studying a Bachelor of Data Engineering at UTM. This is my little corner for the things I'm learning, the projects I've worked on, and how I've grown along the way. Feel free to look around!</p>
+          </div>
+
+        </div>
+
+        <!-- right: window + polaroid -->
+        <div class="hero-right">
+          <figure class="window" data-enter style="--i:4">
+            <img src="images/window-sunset.jpg" alt="A dim room, dusk light coming through the window blinds">
+            <figcaption>A STUDY IN LIGHT / NO. 01</figcaption>
+          </figure>
+
+          <!-- Light switch, mounted on the wall beside the window -->
+          <button type="button" id="strike" class="switch-plate" aria-pressed="false" aria-label="Strike to light: toggle the light" data-enter style="--i:6">
+            <img class="sp-off" src="images/switch-off.webp" alt="" width="540" height="640">
+            <img class="sp-on" src="images/switch-on.webp" alt="" width="540" height="640">
+          </button>
+
+          <!-- Polaroid stack: click to shuffle. Your photos: images/profile-1.jpg … profile-5.jpg -->
+          <div class="polaroid" id="polaroid">
+            <div class="stack" id="stack" role="button" tabindex="0" aria-label="Stack of polaroid photos. Click to shuffle.">
+              <figure class="shot">
+                <div class="pol-photo">
+                  <div class="pol-placeholder" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="50" cy="38" r="15"/><path d="M20 90c0-20 13-31 30-31s30 11 30 31"/></svg></div>
+                  <img src="images/profile-1.jpg" alt="Profile photo">
+                </div>
+                <img class="pol-frame" src="images/polaroid-plain.webp" alt="" width="502" height="646">
+                <figcaption>PROFILE / 01</figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="pol-photo">
+                  <div class="pol-placeholder" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="50" cy="38" r="15"/><path d="M20 90c0-20 13-31 30-31s30 11 30 31"/></svg></div>
+                  <img src="images/profile-2.jpg" alt="A dim room, dusk light through the blinds">
+                </div>
+                <img class="pol-frame" src="images/polaroid-plain.webp" alt="" width="502" height="646">
+                <figcaption>A STUDY IN LIGHT / 02</figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="pol-photo">
+                  <div class="pol-placeholder" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="50" cy="38" r="15"/><path d="M20 90c0-20 13-31 30-31s30 11 30 31"/></svg></div>
+                  <img src="images/profile-3.jpg" alt="A black corded handset on a worn metal wall">
+                </div>
+                <img class="pol-frame" src="images/polaroid-plain.webp" alt="" width="502" height="646">
+                <figcaption>THE LINE / 03</figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="pol-photo">
+                  <div class="pol-placeholder" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="50" cy="38" r="15"/><path d="M20 90c0-20 13-31 30-31s30 11 30 31"/></svg></div>
+                  <img src="images/profile-4.jpg" alt="A subway sign: I'll make it work">
+                </div>
+                <img class="pol-frame" src="images/polaroid-plain.webp" alt="" width="502" height="646">
+                <figcaption>NOTE TO SELF / 04</figcaption>
+              </figure>
+              <figure class="shot">
+                <div class="pol-photo">
+                  <div class="pol-placeholder" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="50" cy="38" r="15"/><path d="M20 90c0-20 13-31 30-31s30 11 30 31"/></svg></div>
+                  <img src="images/profile-5.jpg" alt="White lilies on a dark rug">
+                </div>
+                <img class="pol-frame" src="images/polaroid-plain.webp" alt="" width="502" height="646">
+                <figcaption>LILIES / 05</figcaption>
+              </figure>
+            </div>
+            <p class="label stack-hint">CLICK TO SHUFFLE ↻</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- bottom-left: matchbox = About. Hover to open. -->
+      <div class="home-box" id="home-box">
+        <button type="button" class="matchbox" id="matchbox" aria-expanded="false" aria-controls="operator" aria-label="About: open the matchbox">
+          <span class="mb-tray"><img src="images/matchbox-tray.webp" alt="" width="145" height="552"></span>
+          <span class="mb-sleeve"><img src="images/matchbox-sleeve.webp" alt="A vintage matchbox sleeve with carousel horses" width="794" height="552"></span>
+        </button>
+        <p class="label box-label">ABOUT / OPEN THE BOX</p>
+
+        <div class="operator" id="operator" role="dialog" aria-label="Operator">
+          <h2>Operator</h2>
+          <ol>
+            <li style="--i:0"><a href="#home">01. HOME</a></li>
+            <li style="--i:1"><a href="#learning-journey">02. LEARNING JOURNEY</a></li>
+            <li style="--i:2"><a href="#academics">03. ACADEMICS</a></li>
+            <li style="--i:3"><a href="#reflection">04. REFLECTION</a></li>
+            <li style="--i:4"><a href="#course-summary">05. COURSE SUMMARY</a></li>
+            <li style="--i:5"><a href="#source-acknowledgement">06. SOURCE AND THANKS</a></li>
+          </ol>
+          <p class="status">CONNECTED: 28.8 KBPS</p>
+        </div>
+      </div>
+
+      <a class="scroll-hint label" href="#page-2">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+
+      <!-- bottom-right: low round vase, lily + two buds; hover to bloom -->
+      <figure class="lily" id="lily" tabindex="0" aria-label="A white lily with two buds in a low round vase. Hover to watch it bloom.">
+        <span class="lily-glow" aria-hidden="true"></span>
+        <img class="lily-part leaves-l" src="images/leaves-flip.webp" alt="" width="400" height="145">
+        <img class="lily-part leaves-r" src="images/leaves.webp" alt="" width="400" height="145">
+        <img class="lily-part bud bud-a" src="images/bud-a.webp" alt="" width="150" height="470">
+        <img class="lily-part bud bud-b" src="images/bud-b.webp" alt="" width="345" height="342">
+        <canvas class="lily-bloom bloom" id="lily-canvas" width="420" height="391" role="img" aria-label="A lily blooming"></canvas>
+        <img class="lily-part vase" src="images/vase.webp" alt="A low round matte white ceramic vase" width="512" height="592">
+        <span class="lily-hit" aria-hidden="true"></span>
+        <figcaption class="label">LILIUM / HOVER TO BLOOM</figcaption>
+      </figure>
+    </section>
+
+
+
+    </div>
+
+    <!-- ================= PAGE 2 : Learning ================= -->
+    <section id="page-2" class="view page section-brown" data-page="2">
+      <div class="page-list">
+        <p class="section-label" data-reveal>PAGE 02 / 04</p>
+        <h2 class="section-title" data-reveal>Learning</h2>
+        <div class="plate-grid card-group">
+          <a class="card plate-link" href="#learning-journey" data-reveal tabindex="0">
+            <span class="label plate-no">01</span>
+            <h3>Learning Journey</h3>
+            <p>The path I have walked — overview and milestones.</p>
+            <span class="label plate-open">OPEN SECTION ↗</span>
+          </a>
+          <a class="card plate-link" href="#academics" data-reveal tabindex="0">
+            <span class="label plate-no">02</span>
+            <h3>Academics</h3>
+            <p>Education, courses and projects, in order.</p>
+            <span class="label plate-open">OPEN SECTION ↗</span>
+          </a>
+        </div>
+        <nav class="pager" aria-label="Page navigation">
+      <a href="#home" data-hover>← HOME</a>
+      <span class="dots"><a href="#home" data-route-link="home" aria-label="Page 1"></a><a href="#page-2" data-route-link="page-2" aria-label="Page 2" aria-current="page"></a><a href="#page-3" data-route-link="page-3" aria-label="Page 3"></a><a href="#contact" data-route-link="contact" aria-label="Page 4"></a></span>
+      <a href="#page-3" data-hover>PAGE 03 →</a>
+    </nav>
+      </div>
+
+      <article class="detail" id="d-learning-journey" data-route="learning-journey" hidden>
+        <a class="back" href="#page-2" data-hover>← BACK TO PAGE 02</a>
+        <p class="section-label" data-reveal>PAGE 02 / LEARNING JOURNEY</p>
+        <h2 class="section-title" data-reveal>The path I have walked.</h2>
+        <div class="split">
+          <div class="split-cards card-group">
+            <article class="card" data-reveal tabindex="0">
+              <h3>Journey Overview</h3>
+              <p>Describe your learning journey here — where you started, what you explored, and where you are heading.</p>
+            </article>
+            <article class="card" data-reveal tabindex="0">
+              <h3>Milestones</h3>
+              <ul>
+                <li>Milestone 1 — short description</li>
+                <li>Milestone 2 — short description</li>
+                <li>Milestone 3 — short description</li>
+              </ul>
+            </article>
+          </div>
+          <figure class="photo-figure" data-reveal>
+            <img src="images/phone.jpg" alt="A black corded handset hanging against a worn metal wall" style="object-position:30% 50%">
+            <figcaption class="label">COLLECTED MOMENTS / THE LINE</figcaption>
+          </figure>
+        </div>
+        <a class="back back-bottom" href="#page-2" data-hover>↑ RETURN TO PAGE 02</a>
+      </article>
+
+      <article class="detail" id="d-academics" data-route="academics" hidden>
+        <a class="back" href="#page-2" data-hover>← BACK TO PAGE 02</a>
+        <p class="section-label" data-reveal>PAGE 02 / ACADEMICS</p>
+        <h2 class="section-title" data-reveal>Study, in order.</h2>
+        <div class="card-row card-group">
+          <article class="card" data-reveal tabindex="0"><h3>Education</h3><p>University / programme / year.</p></article>
+          <article class="card" data-reveal tabindex="0"><h3>Courses</h3><p>List of courses taken or in progress.</p></article>
+          <article class="card" data-reveal tabindex="0"><h3>Projects</h3><p>Key assignments and projects.</p></article>
+        </div>
+        <figure class="archive-figure" data-reveal>
+          <img src="images/lily.jpg" alt="White lilies photographed from above on a dark rug">
+          <figcaption class="label">COLLECTED MOMENTS / STUDY 03</figcaption>
+        </figure>
+        <a class="back back-bottom" href="#page-2" data-hover>↑ RETURN TO PAGE 02</a>
+      </article>
+    </section>
+
+    <!-- ================= PAGE 3 : Reflection, Course Summary, Source and Acknowledgement ================= -->
+    <section id="page-3" class="view page section-brown" data-page="3">
+      <div class="page-list">
+        <p class="section-label" data-reveal>PAGE 03 / 04</p>
+        <h2 class="section-title" data-reveal>Looking back.</h2>
+        <div class="plate-grid three card-group">
+          <a class="card plate-link" href="#reflection" data-reveal tabindex="0">
+            <span class="label plate-no">01</span>
+            <h3>Reflection</h3>
+            <p>What I learned, and what I would change.</p>
+            <span class="label plate-open">OPEN SECTION ↗</span>
+          </a>
+          <a class="card plate-link" href="#course-summary" data-reveal tabindex="0">
+            <span class="label plate-no">02</span>
+            <h3>Course Learning Summary</h3>
+            <p>A summary of each course.</p>
+            <span class="label plate-open">OPEN SECTION ↗</span>
+          </a>
+          <a class="card plate-link" href="#source-acknowledgement" data-reveal tabindex="0">
+            <span class="label plate-no">03</span>
+            <h3>Source and Acknowledgement</h3>
+            <p>References, and the people to thank.</p>
+            <span class="label plate-open">OPEN SECTION ↗</span>
+          </a>
+        </div>
+        <nav class="pager" aria-label="Page navigation">
+      <a href="#page-2" data-hover>← PAGE 02</a>
+      <span class="dots"><a href="#home" data-route-link="home" aria-label="Page 1"></a><a href="#page-2" data-route-link="page-2" aria-label="Page 2"></a><a href="#page-3" data-route-link="page-3" aria-label="Page 3" aria-current="page"></a><a href="#contact" data-route-link="contact" aria-label="Page 4"></a></span>
+      <a href="#contact" data-hover>PAGE 04 →</a>
+    </nav>
+      </div>
+
+      <article class="detail" id="d-reflection" data-route="reflection" hidden>
+        <a class="back" href="#page-3" data-hover>← BACK TO PAGE 03</a>
+        <p class="section-label" data-reveal>PAGE 03 / REFLECTION</p>
+        <h2 class="section-title" data-reveal>What I noticed along the way.</h2>
+        <div class="card-row two-col card-group">
+          <article class="card" data-reveal tabindex="0"><h3>What I Learned</h3><p>Write about the key lessons and skills gained.</p></article>
+          <article class="card" data-reveal tabindex="0"><h3>What I Would Change</h3><p>Write about challenges and what you would do differently.</p></article>
+        </div>
+        <figure class="photo-figure photo-wide" data-reveal>
+          <img src="images/sign.jpg" alt="A subway sign reading I'll make it work, I'm insane" style="object-position:50% 18%">
+          <figcaption class="label">COLLECTED MOMENTS / A NOTE TO SELF</figcaption>
+        </figure>
+        <a class="back back-bottom" href="#page-3" data-hover>↑ RETURN TO PAGE 03</a>
+      </article>
+
+      <article class="detail" id="d-course-summary" data-route="course-summary" hidden>
+        <a class="back" href="#page-3" data-hover>← BACK TO PAGE 03</a>
+        <p class="section-label" data-reveal>PAGE 03 / COURSE LEARNING SUMMARY</p>
+        <h2 class="section-title" data-reveal>A summary of each course.</h2>
+        <div class="card-stack card-group">
+          <article class="card" data-reveal tabindex="0"><h3>Course 1</h3><p>Short summary of what the course covered and what you took from it.</p></article>
+          <article class="card" data-reveal tabindex="0"><h3>Course 2</h3><p>Short summary of what the course covered and what you took from it.</p></article>
+          <article class="card" data-reveal tabindex="0"><h3>Course 3</h3><p>Short summary of what the course covered and what you took from it.</p></article>
+        </div>
+        <a class="back back-bottom" href="#page-3" data-hover>↑ RETURN TO PAGE 03</a>
+      </article>
+
+      <article class="detail" id="d-source-acknowledgement" data-route="source-acknowledgement" hidden>
+        <a class="back" href="#page-3" data-hover>← BACK TO PAGE 03</a>
+        <p class="section-label" data-reveal>PAGE 03 / SOURCE AND ACKNOWLEDGEMENT</p>
+        <h2 class="section-title" data-reveal>With thanks.</h2>
+        <div class="card-row two-col card-group">
+          <article class="card" data-reveal tabindex="0">
+            <h3>Sources</h3>
+            <ol>
+              <li>Source 1 — title, author, link</li>
+              <li>Source 2 — title, author, link</li>
+            </ol>
+          </article>
+          <article class="card" data-reveal tabindex="0">
+            <h3>Acknowledgement</h3>
+            <p>Thank the people, teachers, and tools that helped you.</p>
+          </article>
+        </div>
+        <a class="back back-bottom" href="#page-3" data-hover>↑ RETURN TO PAGE 03</a>
+      </article>
+    </section>
+
+    <!-- ================= PAGE 4 : Correspondence ================= -->
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="view page contact">
+      <p class="section-label" data-reveal>PAGE 04 / CORRESPONDENCE</p>
+      <h2 class="contact-title" data-reveal>Thank you for viewing<br>my E-Portfolio.</h2>
+      <p class="contact-text" data-reveal>Say hello anytime. I would love to hear from you.</p>
+      <a class="contact-link" href="mailto:yuenw258@gmail.com" data-hover data-reveal>WRITE A NOTE <span aria-hidden="true">↗</span></a>
+      <p class="contact-mail" data-reveal>yuenw258@gmail.com</p>
+      <nav class="pager" aria-label="Page navigation">
+      <a href="#page-3" data-hover>← PAGE 03</a>
+      <span class="dots"><a href="#home" data-route-link="home" aria-label="Page 1"></a><a href="#page-2" data-route-link="page-2" aria-label="Page 2"></a><a href="#page-3" data-route-link="page-3" aria-label="Page 3"></a><a href="#contact" data-route-link="contact" aria-label="Page 4" aria-current="page"></a></span>
+      <a href="#home" data-hover>HOME →</a>
+    </nav>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer id="site-footer">
+    <span>© 2026 WONG YU EN / PERSONAL E-PORTFOLIO</span>
+    <span>MADE WITH INTENTION &amp; CURIOSITY</span>
+  </footer>
+
+</body>
+</html>
