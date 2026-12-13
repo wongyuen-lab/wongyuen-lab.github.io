@@ -1,0 +1,209 @@
+/* flipcard.css: 放在 style.css 之后加载
+ * 主页左下角、火柴盒旁边的复古票券翻转卡片。
+ * 配色取自你给的票券样图。想换色只改下面四个变量。 */
+
+.flipcard {
+  --tk-paper: #d4c1a4;    /* 纸色 */
+  --tk-red: #9a252a;      /* 红色块 / 红字 */
+  --tk-ink: #3d2715;      /* 深棕墨色 */
+  --tk-title: #d9c8ac;    /* 红色块上的字 */
+
+  /* 卡片高度跟着屏幕高度走,保证放得进主页底部,又不撞到介绍框 */
+  --fc-h: clamp(250px, calc(max(100vh, 940px) - 690px), 380px);
+  --fc-w: calc(var(--fc-h) * .66);
+
+  position: absolute;
+  left: calc(var(--pad) + 190px + 3vw);   /* 火柴盒右边 */
+  bottom: 34px;
+  width: var(--fc-w);
+  height: var(--fc-h);
+  z-index: 6;
+  perspective: 1000px;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.flipcard:focus-visible .fc-front { outline: 2px solid var(--gold-soft); outline-offset: 4px; }
+
+.fc-tilt, .fc-card { position: absolute; inset: 0; transform-style: preserve-3d; }
+
+/* 卡片底下的影子:卡片侧过来时会变窄 */
+.fc-shadow {
+  position: absolute;
+  left: 6%; right: 6%; bottom: -16px; height: 20px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .6), transparent 70%);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+/* ---------- 两个面:直角的纸 ---------- */
+.fc-face {
+  position: absolute; inset: 0;
+  border-radius: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  container-type: inline-size;       /* 里面的字号都用 cqw,随卡片大小缩放 */
+  background: var(--tk-paper);
+  color: var(--tk-ink);
+  box-shadow: 0 22px 30px rgba(0, 0, 0, .5), 0 0 0 1px rgba(0, 0, 0, .3);
+}
+.fc-face::before {                   /* 纸的细纹,不反光 */
+  content: "";
+  position: absolute; inset: 0;
+  background-image: var(--noise);
+  opacity: .1;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.fc-back { transform: rotateY(180deg); }
+
+.fc-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  gap: 2.4cqw;
+  padding: 4.5cqw;
+}
+
+/* 上面一行小字:· E-PORTFOLIO · 2026 · */
+.fc-strip {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 1cqw;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 3.1cqw;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--tk-red);
+}
+.fc-icon { width: 5.4cqw; height: 5.4cqw; }
+
+/* 内框 */
+.fc-frame {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column;
+  border: .9cqw solid var(--tk-ink);
+}
+
+.fc-presents {
+  padding: 2cqw 1cqw 1.6cqw;
+  text-align: center;
+  font-family: var(--f-body);
+  font-weight: 500;
+  font-size: 2.9cqw;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.fc-presents em { font-family: var(--f-display); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 3.8cqw; }
+
+/* 红色大标题块 */
+.fc-banner {
+  position: relative;
+  background: var(--tk-red);
+  color: var(--tk-title);
+  text-align: center;
+  padding: 8.5cqw 2cqw 3.4cqw;
+}
+.fc-script {
+  position: absolute; top: -.6cqw; left: 3cqw;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 8.6cqw;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--tk-ink);               /* 深色手写体压在红块上沿 */
+}
+.fc-title { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; }
+.fc-title .t1 { display: block; font-size: 19cqw; line-height: .95; letter-spacing: .01em; }
+.fc-title .t2 { display: block; font-size: 11.6cqw; line-height: 1.05; letter-spacing: .01em; margin-top: 1cqw; }
+
+/* 中间:圆章 + 小字 */
+.fc-mid {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2cqw;
+  padding: 2cqw 2cqw 1cqw;
+}
+.fc-seal { width: 27cqw; height: 27cqw; color: var(--tk-ink); opacity: .8; flex: none; }
+.fc-sub { font-family: var(--f-display); font-style: italic; font-size: 5cqw; line-height: 1.2; text-align: center; }
+
+/* 下面的票根:左边编号,右边红条 + 条纹码 */
+.fc-stub {
+  display: grid;
+  grid-template-columns: 31% 1fr;
+  border-top: .9cqw solid var(--tk-ink);
+}
+.fc-stub-l {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 2cqw 0 2cqw 3.4cqw;
+  border-right: .9cqw solid var(--tk-ink);
+  color: var(--tk-red);
+}
+.fc-stub-l em { font-family: var(--f-display); font-style: italic; font-size: 4.6cqw; line-height: 1; }
+.fc-stub-l b { font-family: var(--f-display); font-weight: 700; font-size: 13cqw; line-height: 1; }
+.fc-stub-r { display: flex; flex-direction: column; }
+.fc-red {
+  background: var(--tk-red);
+  color: var(--tk-title);
+  text-align: center;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 6.6cqw;
+  padding: 2.6cqw 1cqw;
+  border-bottom: .9cqw solid var(--tk-ink);
+}
+.fc-bar { flex: 1; display: flex; align-items: center; padding: 2cqw 3cqw; }
+.fc-barcode { width: 100%; height: 8.5cqw; color: var(--tk-ink); }
+
+/* ---------- 背面:技能清单 ---------- */
+.fc-banner-sm { padding: 3.2cqw 2cqw; }
+.fc-title-sm { font-family: var(--f-display); font-weight: 700; font-size: 7.6cqw; line-height: 1.1; text-transform: uppercase; letter-spacing: .02em; }
+
+.fc-skills {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: space-evenly;
+  padding: 1cqw 6cqw;
+}
+.fc-skills li {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 9.6cqw;
+  line-height: 1.1;
+  padding: 1.3cqw 0;
+  border-bottom: 1px solid rgba(61, 39, 21, .32);
+}
+.fc-skills li:last-child { border-bottom: 0; }
+
+.fc-btn {
+  display: block;
+  background: var(--tk-red);
+  color: var(--tk-title);
+  text-align: center;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 3.4cqw;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 3.4cqw 1cqw;
+  border-top: .9cqw solid var(--tk-ink);
+  transition: background .3s;
+}
+.fc-btn:hover, .fc-btn:focus-visible { background: var(--tk-ink); outline: none; }
+
+/* ---------- 不能用 3D / 用户要求减少动画:直接淡入淡出 ---------- */
+.flipcard.is-flat .fc-card { transform: none !important; }
+.flipcard.is-flat .fc-back { transform: none; opacity: 0; transition: opacity .25s; }
+.flipcard.is-flat .fc-front { transition: opacity .25s; }
+.flipcard.is-flat.show-back .fc-back { opacity: 1; }
+.flipcard.is-flat.show-back .fc-front { opacity: 0; }
+
+/* ---------- 窄屏:上下叠放 ---------- */
+@media (max-width: 900px) {
+  .flipcard {
+    --fc-h: 360px;
+    position: relative;
+    left: auto; bottom: auto;
+    margin: 3rem 0 1.5rem;
+  }
+}
