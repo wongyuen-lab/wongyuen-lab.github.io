@@ -225,38 +225,6 @@ img, svg { display: block; max-width: 100%; }
 }
 .intro-box p { font-size: 0.95rem; line-height: 1.85; color: var(--text); font-weight: 300; }
 
-/* ---- light switch, mounted beside the window ---- */
-.switch-plate {
-  position: absolute;
-  left: -30px;
-  top: -28px;
-  width: 54px;
-  z-index: 7;
-  display: block;
-  transition: transform var(--dur-hover) var(--ease-out);
-}
-.switch-plate .sp-off, .switch-plate .sp-on {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 9px;
-  box-shadow: 0 14px 22px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .55);
-  transition: opacity .35s ease, box-shadow .8s ease;
-}
-.switch-plate .sp-on { position: absolute; inset: 0; opacity: 0; }
-.switch-plate[aria-pressed="true"] .sp-on { opacity: 1; }
-.switch-plate:hover { transform: translateY(-4px) scale(1.05); }
-.switch-plate:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 8px; }
-.sp-label {
-  position: absolute;
-  top: calc(100% + 12px); left: 50%;
-  translate: -50% 0;
-  white-space: nowrap;
-  font-size: .56rem;
-  color: var(--gold-soft);
-}
-body.is-lit .switch-plate .sp-off, body.is-lit .switch-plate .sp-on { box-shadow: 0 0 34px 6px rgba(255, 214, 140, .5), 0 14px 22px rgba(0, 0, 0, .5); }
-
 /* ---- right: window ---- */
 .hero-right { position: relative; }
 .window {
@@ -273,7 +241,6 @@ body.is-lit .switch-plate .sp-off, body.is-lit .switch-plate .sp-on { box-shadow
   filter: brightness(0.82) contrast(1.05);
   transition: filter 1.2s ease;
 }
-body.is-lit .window img { filter: brightness(1.45) contrast(1.02) saturate(1.1); }
 .window figcaption {
   position: absolute;
   top: 24px; right: 22px;
@@ -745,7 +712,7 @@ a.plate-link {
 @media (prefers-reduced-motion: reduce) {
   .polaroid, .scroll-hint, .lily-bloom { animation: none !important; }
   [data-enter], .js [data-reveal].is-visible { animation: none !important; }
-  .mb-sleeve, .matchbox, .operator, .card, .switch-plate, .back, .photo-figure, .archive-figure, .window { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+  .mb-sleeve, .matchbox, .operator, .card, .back, .photo-figure, .archive-figure, .window { transition-duration: 0.01s !important; transition-delay: 0s !important; }
 }
 
 /* =========================================================
@@ -765,8 +732,6 @@ a.plate-link {
   .operator { width: min(300px, 86vw); }
   .scroll-hint { display: none; }
   .lily { position: relative; right: auto; bottom: auto; margin: 4rem 1rem 2.5rem auto; width: 170px; }
-  .switch-plate { left: auto; right: 8px; top: -22px; width: 46px; }
-  .sp-label { display: none; }
   .plate-grid.three { grid-template-columns: 1fr; }
   .page { padding-top: 150px; }
   .split { grid-template-columns: 1fr; }
