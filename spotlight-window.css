@@ -1,0 +1,50 @@
+/* spotlight-window.css: 放在 style.css 之后加载 */
+
+/* 窗口大小:高度自动撑到和左边介绍框的底部齐平;宽度由下面这个数字决定 (1 = 占满右半边) */
+.hero-right figure.window {
+  --window-scale: 1;
+  position: absolute;         /* 不用自己的比例撑高,而是跟左边文字区同高 */
+  top: 6px;                   /* 对齐左边小标题的顶部 */
+  bottom: 0;                  /* 对齐介绍框的底部 */
+  right: 0;
+  width: calc(var(--window-scale) * 100%);
+  aspect-ratio: auto;
+
+  /* 去掉黑色边框:照片直接贴边 */
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* 照片保持原色调,变暗交给 spotlight-window.js 的暗层来做 */
+.window img {
+  display: block;
+  filter: none;
+  object-position: 50% 58%;   /* 竖版照片裁成横框时,取秋千和海的那一段 */
+}
+
+/* 右边窗口要和左边文字区一样高 */
+.hero-grid { align-items: stretch; }
+
+/* 手机 / 窄屏:上下叠放,窗口回到固定比例 */
+@media (max-width: 900px) {
+  .hero-right figure.window {
+    position: relative;
+    top: auto; bottom: auto; right: auto;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* 暗层 + 光:由 spotlight-window.js 自动放在照片上面 */
+.spot-canvas {
+  position: absolute;
+  z-index: 2;
+  touch-action: pan-y;        /* 手机上竖滑仍然是滚动页面 */
+  cursor: crosshair;
+}
+.window figcaption { z-index: 3; }   /* 竖排小字留在最上面 */
+
+@media (prefers-reduced-motion: reduce) {
+  .spot-canvas { cursor: default; }
+}
