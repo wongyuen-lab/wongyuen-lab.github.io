@@ -1,0 +1,66 @@
+/* Industry talks: landing cards + detail pages + expanding photo panels */
+.talk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 340px)); gap: 1.8rem; margin: 2rem 0 1rem; }
+a.talk-card { display: flex; flex-direction: column; gap: .35rem; }
+.talk-cover { display: block; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: .8rem; border: 1px solid var(--line); background: rgba(var(--shade), .5); }
+.talk-cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; transition: transform .8s var(--ease-out); }
+.talk-card:is(:hover, :focus-visible) .talk-cover img { transform: scale(1.05); }
+.talk-meta { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .04em; color: var(--text); margin: 0; }
+.talk-byline { margin: -.4rem 0 2rem; color: var(--label); }
+.talk-body { margin-bottom: 2.4rem; }
+.talk-body .card { max-width: 760px; }
+.talk-empty { opacity: .6; font-style: italic; }
+
+.panels { display: flex; gap: 10px; height: clamp(200px, 27vw, 330px); margin: 0 0 2rem; }
+.panel {
+  position: relative; flex: 1 1 0; min-width: 0; margin: 0; overflow: hidden;
+  border: 1px solid var(--line); background: rgba(var(--shade), .6); cursor: pointer; outline: none;
+  transition: flex .6s var(--ease-out), border-color .4s;
+}
+.panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.78); transition: filter .6s var(--ease-out); }
+.panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(var(--shade), .78), transparent 45%); opacity: 0; transition: opacity .5s ease .2s; pointer-events: none; }
+.panel figcaption { position: absolute; left: 1rem; bottom: .9rem; z-index: 1; color: var(--cream); white-space: nowrap; opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .5s var(--ease-out); }
+.panel:hover, .panel:focus-visible, .panel.is-open { flex: 4; border-color: var(--card-edge); }
+.panel:hover img, .panel:focus-visible img, .panel.is-open img { filter: none; }
+.panel:hover::after, .panel:focus-visible::after, .panel.is-open::after { opacity: 1; }
+.panel:hover figcaption, .panel:focus-visible figcaption, .panel.is-open figcaption { opacity: 1; transform: none; transition-delay: .35s; }
+.panels:has(.panel:hover) .panel.is-open:not(:hover) { flex: 1; }
+.panels:has(.panel:hover) .panel.is-open:not(:hover) figcaption { opacity: 0; }
+
+.talk-links { margin: 0 0 1rem; }
+.talk-links .card { max-width: 760px; }
+.card ul.link-rows { list-style: none; margin: .6rem 0 0; padding: 0; }
+.card ul.link-rows li { padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.card ul.link-rows li::before { content: none; }
+.link-rows a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .95rem .2rem; color: var(--cream); text-decoration: none; font-family: var(--f-mono); font-size: .9rem; letter-spacing: .03em; transition: color .3s, padding-left .45s var(--ease-out); }
+.link-rows a .label { color: var(--label); transition: color .3s, letter-spacing .45s var(--ease-out); }
+.link-rows a:is(:hover, :focus-visible) { color: var(--gold); padding-left: .7rem; outline: none; }
+.link-rows a:is(:hover, :focus-visible) .label { color: var(--gold); letter-spacing: .2em; }
+@media (max-width: 700px) { .panels { height: 240px; gap: 6px; } .panel figcaption { left: .6rem; font-size: .62rem; } }
+@media (prefers-reduced-motion: reduce) { .panel, .panel img, .panel figcaption, .talk-cover img { transition-duration: .01s !important; transition-delay: 0s !important; } }
+#d-learning-journey .split { grid-template-columns: minmax(0, 760px); }
+.detail .intro-text { font-family: var(--f-body); color: var(--text); max-width: 56ch; margin: -.4rem 0 1.6rem; }
+
+.talk-exp p + p { margin-top: .9rem; }
+
+/* Learning journey: the nine course themes, connected */
+.journey-intro { font-family: var(--f-body); color: var(--text); max-width: 62ch; margin: -.4rem 0 2rem; }
+.journey-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin-bottom: 2.4rem; }
+.journey-grid .card { max-width: none; display: flex; flex-direction: column; gap: .35rem; transition: opacity .4s, filter .4s, transform .45s var(--ease-out); }
+.journey-grid .card h3 { font-size: clamp(1.45rem, 2vw, 1.95rem); line-height: 1.2; }
+.journey-rest { opacity: .75; justify-content: center; }
+.journey-rest h3 { font-size: clamp(1.2rem, 1.6vw, 1.5rem) !important; }
+.journey-no { color: var(--label); }
+.journey-do { font-size: .95rem; margin: 0; }
+.journey-notes { font-size: .9rem; margin: .5rem 0 0; opacity: .85; }
+.journey-notes.is-empty { opacity: .55; font-style: italic; }
+.journey-links { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding-top: .8rem; align-items: center; }
+.journey-links .label { color: var(--label); margin-right: .2rem; }
+.journey-chip { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cream); border: 1px solid var(--line); padding: .18rem .5rem; background: none; cursor: pointer; transition: color .3s, border-color .3s, background .3s; }
+.journey-chip:is(:hover, :focus-visible) { color: var(--gold); border-color: var(--gold-soft); background: rgba(242, 217, 130, .08); outline: none; }
+a.journey-chip { text-decoration: none; }
+.journey-grid.is-focus .card:not(.is-on) { opacity: .45; filter: brightness(.8); }
+.journey-grid.is-focus .card.is-on { transform: translateY(-4px); }
+.journey-flow { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .08em; color: var(--label); margin: 0 0 2.4rem; line-height: 2; }
+.journey-flow span.sep { opacity: .5; margin: 0 .35rem; }
+@media (max-width: 1000px) { .journey-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .journey-grid { grid-template-columns: 1fr; } }

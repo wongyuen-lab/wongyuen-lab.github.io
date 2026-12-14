@@ -146,8 +146,14 @@ function replay(root) {            // re-run the reveal animation for what just 
   root.querySelectorAll("[data-reveal]").forEach((el) => { el.classList.remove("is-visible"); io.observe(el); });
 }
 let first = true;
+function lookup(name) {            // fixed routes, or any generated .detail[data-route] (e.g. talks)
+  if (ROUTES[name]) return ROUTES[name];
+  const d = name && [...document.querySelectorAll(".detail[data-route]")].find((x) => x.dataset.route === name);
+  const pg = d && d.closest(".page[data-page]");
+  return pg ? { page: pg.id, detail: name } : null;
+}
 function route() {
-  const r = ROUTES[location.hash.slice(1)] || null;
+  const r = lookup(location.hash.slice(1));
   if (!r) { first = false; return; }
   pageEls.forEach((p) => {                                  // every page shows its plates unless one was opened
     const det = p.id === r.page ? r.detail || null : null;
