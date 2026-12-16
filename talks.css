@@ -64,3 +64,13 @@ a.journey-chip { text-decoration: none; }
 .journey-flow span.sep { opacity: .5; margin: 0 .35rem; }
 @media (max-width: 1000px) { .journey-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .journey-grid { grid-template-columns: 1fr; } }
+
+/* UTM logo, centred in the header row */
+.nav-row { position: relative; }
+.nav-logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; background: #fff; padding: 4px 12px; line-height: 0; border-radius: 10px; overflow: hidden; }
+.nav-logo img { height: 36px; width: auto; display: block; }
+@media (max-width: 900px) {
+  .nav-row { height: 124px; }
+  .nav-logo { position: static; transform: none; order: -1; padding: 3px 9px; }
+  .nav-logo img { height: 26px; }
+}
